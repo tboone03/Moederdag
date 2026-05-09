@@ -1,0 +1,895 @@
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fijne Moederdag · Een Puzzel Met Liefde Gemaakt</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --rose: #c4677a;
+        --rose-light: #e8a0ae;
+        --rose-pale: #f5dde2;
+        --rose-deep: #8c3a4e;
+        --cream: #fdf6f0;
+        --cream-dark: #f0e4d7;
+        --warm-brown: #6b4c3b;
+        --text: #2d1a12;
+        --text-soft: #7a5a4e;
+        --gold: #c9975a;
+        --gold-light: #e8c99a;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        background: var(--cream);
+        color: var(--text);
+        font-family: "DM Sans", sans-serif;
+        min-height: 100vh;
+        overflow-x: hidden;
+      }
+
+      /* Decorative background */
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background:
+          radial-gradient(
+            ellipse 60% 50% at 15% 20%,
+            rgba(196, 103, 122, 0.08) 0%,
+            transparent 70%
+          ),
+          radial-gradient(
+            ellipse 50% 60% at 85% 80%,
+            rgba(201, 151, 90, 0.07) 0%,
+            transparent 70%
+          ),
+          radial-gradient(
+            ellipse 40% 40% at 50% 50%,
+            rgba(245, 221, 226, 0.3) 0%,
+            transparent 70%
+          );
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      .page {
+        position: relative;
+        z-index: 1;
+        max-width: 780px;
+        margin: 0 auto;
+        padding: 0 1.5rem 4rem;
+      }
+
+      /* Hero */
+      .hero {
+        text-align: center;
+        padding: 4rem 0 2.5rem;
+        position: relative;
+      }
+
+      .petal-row {
+        display: flex;
+        justify-content: center;
+        gap: 6px;
+        margin-bottom: 2rem;
+        opacity: 0;
+        animation: fadeUp 0.8s ease forwards;
+      }
+
+      .petal {
+        font-size: 22px;
+        animation: sway 3s ease-in-out infinite;
+      }
+      .petal:nth-child(2) {
+        animation-delay: 0.3s;
+      }
+      .petal:nth-child(3) {
+        animation-delay: 0.6s;
+      }
+      .petal:nth-child(4) {
+        animation-delay: 0.2s;
+      }
+      .petal:nth-child(5) {
+        animation-delay: 0.5s;
+      }
+
+      @keyframes sway {
+        0%,
+        100% {
+          transform: rotate(-5deg) translateY(0);
+        }
+        50% {
+          transform: rotate(5deg) translateY(-4px);
+        }
+      }
+
+      .hero-eyebrow {
+        font-family: "DM Sans", sans-serif;
+        font-size: 11px;
+        font-weight: 500;
+        letter-spacing: 0.25em;
+        text-transform: uppercase;
+        color: var(--rose);
+        margin-bottom: 1rem;
+        opacity: 0;
+        animation: fadeUp 0.8s ease 0.15s forwards;
+      }
+
+      .hero-title {
+        font-family: "Cormorant Garamond", serif;
+        font-size: clamp(3rem, 9vw, 5.5rem);
+        font-weight: 300;
+        line-height: 1;
+        color: var(--text);
+        margin-bottom: 1.2rem;
+        opacity: 0;
+        animation: fadeUp 0.8s ease 0.25s forwards;
+      }
+
+      .hero-title em {
+        font-style: italic;
+        color: var(--rose);
+      }
+
+      .hero-subtitle {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 1.25rem;
+        font-weight: 300;
+        font-style: italic;
+        color: var(--text-soft);
+        margin-bottom: 0;
+        opacity: 0;
+        animation: fadeUp 0.8s ease 0.35s forwards;
+      }
+
+      .divider {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin: 2rem 0;
+        opacity: 0;
+        animation: fadeUp 0.8s ease 0.45s forwards;
+      }
+
+      .divider-line {
+        flex: 1;
+        height: 0.5px;
+        background: linear-gradient(
+          to right,
+          transparent,
+          var(--rose-light),
+          transparent
+        );
+      }
+
+      .divider-icon {
+        font-size: 16px;
+      }
+
+      /* Message card */
+      .message-card {
+        background: white;
+        border: 0.5px solid var(--rose-pale);
+        border-radius: 20px;
+        padding: 2rem 2.5rem;
+        margin-bottom: 2.5rem;
+        position: relative;
+        overflow: hidden;
+        opacity: 0;
+        animation: fadeUp 0.8s ease 0.5s forwards;
+      }
+
+      .message-card::before {
+        content: '"';
+        position: absolute;
+        top: -0.5rem;
+        left: 1.5rem;
+        font-family: "Cormorant Garamond", serif;
+        font-size: 8rem;
+        color: var(--rose-pale);
+        line-height: 1;
+        pointer-events: none;
+      }
+
+      .message-text {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 1.15rem;
+        font-style: italic;
+        font-weight: 300;
+        color: var(--text-soft);
+        line-height: 1.8;
+        position: relative;
+        z-index: 1;
+        text-align: center;
+      }
+
+      .message-text strong {
+        font-style: normal;
+        font-weight: 600;
+        color: var(--rose-deep);
+      }
+
+      /* Instructions */
+      .instructions {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+        margin-bottom: 2.5rem;
+        opacity: 0;
+        animation: fadeUp 0.8s ease 0.6s forwards;
+      }
+
+      .instr-item {
+        background: white;
+        border: 0.5px solid var(--cream-dark);
+        border-radius: 14px;
+        padding: 1.2rem 1rem;
+        text-align: center;
+      }
+
+      .instr-num {
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        background: var(--rose-pale);
+        color: var(--rose-deep);
+        font-size: 12px;
+        font-weight: 500;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 0.6rem;
+      }
+
+      .instr-text {
+        font-size: 12px;
+        color: var(--text-soft);
+        line-height: 1.5;
+      }
+
+      /* Sudoku section */
+      .puzzle-section {
+        opacity: 0;
+        animation: fadeUp 0.8s ease 0.7s forwards;
+      }
+
+      .section-label {
+        font-size: 11px;
+        font-weight: 500;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--rose);
+        text-align: center;
+        margin-bottom: 1.5rem;
+      }
+
+      .grid-container {
+        display: flex;
+        justify-content: center;
+        margin-bottom: 1.5rem;
+      }
+
+      .sudoku-grid {
+        border-collapse: collapse;
+        border: 2px solid var(--warm-brown);
+        border-radius: 4px;
+        overflow: hidden;
+        box-shadow:
+          0 8px 40px rgba(139, 58, 78, 0.12),
+          0 2px 8px rgba(0, 0, 0, 0.06);
+      }
+
+      .sudoku-grid td {
+        width: 52px;
+        height: 52px;
+        border: 0.5px solid #d4b8b0;
+        position: relative;
+      }
+
+      .sudoku-grid td.b-right {
+        border-right: 2px solid var(--warm-brown);
+      }
+      .sudoku-grid td.b-bottom {
+        border-bottom: 2px solid var(--warm-brown);
+      }
+
+      .sudoku-grid td input {
+        width: 100%;
+        height: 100%;
+        border: none;
+        background: transparent;
+        text-align: center;
+        font-family: "Cormorant Garamond", serif;
+        font-size: 22px;
+        font-weight: 400;
+        color: var(--text);
+        cursor: pointer;
+        outline: none;
+        caret-color: transparent;
+        transition: background 0.15s;
+      }
+
+      .sudoku-grid td input:focus {
+        background: rgba(196, 103, 122, 0.1);
+      }
+
+      .sudoku-grid td.given input {
+        font-weight: 600;
+        color: var(--warm-brown);
+        cursor: default;
+      }
+
+      .sudoku-grid td.secret {
+        background: linear-gradient(
+          135deg,
+          rgba(232, 160, 174, 0.18),
+          rgba(245, 221, 226, 0.35)
+        );
+      }
+
+      .sudoku-grid td.secret input {
+        color: var(--rose-deep);
+        font-weight: 500;
+      }
+      .sudoku-grid td.err input {
+        color: #c0392b;
+      }
+      .sudoku-grid td.ok input {
+        color: #5a8a5a;
+      }
+
+      /* Controls */
+      .controls {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-bottom: 1.25rem;
+      }
+
+      .btn {
+        padding: 10px 22px;
+        border-radius: 50px;
+        border: 1px solid var(--rose-light);
+        background: white;
+        color: var(--rose-deep);
+        font-family: "DM Sans", sans-serif;
+        font-size: 13px;
+        font-weight: 400;
+        cursor: pointer;
+        transition: all 0.2s;
+        letter-spacing: 0.02em;
+      }
+
+      .btn:hover {
+        background: var(--rose-pale);
+        border-color: var(--rose);
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(196, 103, 122, 0.18);
+      }
+
+      .btn-primary {
+        background: var(--rose);
+        color: white;
+        border-color: var(--rose);
+      }
+
+      .btn-primary:hover {
+        background: var(--rose-deep);
+        border-color: var(--rose-deep);
+        color: white;
+      }
+
+      .status-msg {
+        text-align: center;
+        font-size: 14px;
+        color: var(--text-soft);
+        min-height: 22px;
+        margin-bottom: 0.5rem;
+        font-family: "Cormorant Garamond", serif;
+        font-style: italic;
+        font-size: 16px;
+      }
+
+      /* Secret reveal */
+      .secret-reveal {
+        display: none;
+        background: white;
+        border: 1px solid var(--rose-light);
+        border-radius: 20px;
+        padding: 2rem;
+        text-align: center;
+        margin-top: 1.5rem;
+        position: relative;
+        overflow: hidden;
+        animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+      }
+
+      @keyframes popIn {
+        from {
+          transform: scale(0.9);
+          opacity: 0;
+        }
+        to {
+          transform: scale(1);
+          opacity: 1;
+        }
+      }
+
+      .secret-reveal::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+          ellipse at center,
+          rgba(232, 160, 174, 0.15) 0%,
+          transparent 70%
+        );
+      }
+
+      .secret-label {
+        font-size: 11px;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--rose);
+        font-weight: 500;
+        margin-bottom: 0.75rem;
+        position: relative;
+        z-index: 1;
+      }
+
+      .secret-message {
+        font-family: "Cormorant Garamond", serif;
+        font-size: clamp(2rem, 7vw, 3.5rem);
+        font-weight: 300;
+        font-style: italic;
+        color: var(--rose-deep);
+        letter-spacing: 0.05em;
+        position: relative;
+        z-index: 1;
+        line-height: 1.1;
+      }
+
+      .secret-hint {
+        font-size: 12px;
+        color: var(--text-soft);
+        margin-top: 0.75rem;
+        position: relative;
+        z-index: 1;
+      }
+
+      /* Confetti */
+      .confetti-piece {
+        position: fixed;
+        width: 8px;
+        height: 8px;
+        border-radius: 2px;
+        pointer-events: none;
+        animation: confettiFall linear forwards;
+        z-index: 999;
+      }
+
+      @keyframes confettiFall {
+        0% {
+          transform: translateY(-20px) rotate(0deg);
+          opacity: 1;
+        }
+        100% {
+          transform: translateY(100vh) rotate(720deg);
+          opacity: 0;
+        }
+      }
+
+      /* Footer */
+      .footer {
+        text-align: center;
+        padding: 3rem 0 1rem;
+        font-family: "Cormorant Garamond", serif;
+        font-style: italic;
+        font-size: 15px;
+        color: var(--rose-light);
+        opacity: 0;
+        animation: fadeUp 0.8s ease 0.9s forwards;
+      }
+
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(16px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Floating petals */
+      .floating-petal {
+        position: fixed;
+        pointer-events: none;
+        font-size: 18px;
+        opacity: 0;
+        animation: floatPetal linear infinite;
+        z-index: 0;
+      }
+
+      @keyframes floatPetal {
+        0% {
+          transform: translateY(100vh) rotate(0deg);
+          opacity: 0;
+        }
+        10% {
+          opacity: 0.4;
+        }
+        90% {
+          opacity: 0.3;
+        }
+        100% {
+          transform: translateY(-100px) rotate(360deg);
+          opacity: 0;
+        }
+      }
+
+      @media (max-width: 600px) {
+        .instructions {
+          grid-template-columns: 1fr;
+        }
+        .sudoku-grid td {
+          width: 38px;
+          height: 38px;
+        }
+        .sudoku-grid td input {
+          font-size: 17px;
+        }
+        .message-card {
+          padding: 1.5rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Floating petals -->
+    <div
+      class="floating-petal"
+      style="left: 8%; animation-duration: 12s; animation-delay: 0s"
+    >
+      🌸
+    </div>
+    <div
+      class="floating-petal"
+      style="left: 25%; animation-duration: 15s; animation-delay: 3s"
+    >
+      🌷
+    </div>
+    <div
+      class="floating-petal"
+      style="left: 55%; animation-duration: 11s; animation-delay: 6s"
+    >
+      🌸
+    </div>
+    <div
+      class="floating-petal"
+      style="left: 75%; animation-duration: 14s; animation-delay: 1s"
+    >
+      🌺
+    </div>
+    <div
+      class="floating-petal"
+      style="left: 90%; animation-duration: 13s; animation-delay: 4s"
+    >
+      🌸
+    </div>
+
+    <div class="page">
+      <div class="hero">
+        <div class="petal-row">
+          <span class="petal">🌸</span>
+          <span class="petal">🌷</span>
+          <span class="petal">🌺</span>
+          <span class="petal">🌷</span>
+          <span class="petal">🌸</span>
+        </div>
+        <div class="hero-eyebrow">Fijne Moederdag · Mei 2026</div>
+        <h1 class="hero-title">Een puzzel gemaakt<br />met <em>liefde</em></h1>
+        <p class="hero-subtitle">
+          Los hem op en ontdek een geheim bericht speciaal voor jou
+        </p>
+      </div>
+
+      <div class="divider">
+        <div class="divider-line"></div>
+        <span class="divider-icon">🌸</span>
+        <div class="divider-line"></div>
+      </div>
+      <div class="instructions">
+        <div class="instr-item">
+          <div class="instr-num">1</div>
+          <div class="instr-text">
+            Vul elke rij, kolom & 3×3 vakje in met de cijfers 1–9
+          </div>
+        </div>
+        <div class="instr-item">
+          <div class="instr-num">2</div>
+          <div class="instr-text">
+            Druk op "Onthullen" als je klaar bent om het bericht te zien ✨
+          </div>
+        </div>
+      </div>
+
+      <div class="puzzle-section">
+        <div class="section-label">Jouw puzzel</div>
+
+        <div class="grid-container">
+          <form
+            autocomplete="off"
+            onsubmit="return false;"
+            style="margin: 0; padding: 0"
+          >
+            <table class="sudoku-grid" id="grid"></table>
+          </form>
+        </div>
+
+        <div class="status-msg" id="statusMsg"></div>
+
+        <div class="controls">
+          <button class="btn btn-primary" onclick="checkPuzzle()">
+            Antwoorden controleren
+          </button>
+          <button class="btn" onclick="revealSecret()">Onthullen ✨</button>
+          <button class="btn" onclick="resetPuzzle()">Opnieuw</button>
+        </div>
+
+        <div class="secret-reveal" id="secretReveal">
+          <div class="secret-label">Het geheime bericht</div>
+          <div class="secret-message" id="secretText"></div>
+        </div>
+      </div>
+
+      <div class="footer">
+        Met liefde gemaakt door Fonzie, speciaal voor jou · Fijne Moederdag 🌷
+      </div>
+    </div>
+
+    <script>
+      const solution = [
+        [1, 3, 2, 4, 5, 6, 7, 8, 9],
+        [5, 6, 7, 8, 9, 3, 1, 2, 4],
+        [9, 4, 8, 1, 7, 2, 3, 5, 6],
+        [2, 1, 3, 6, 8, 9, 4, 7, 5],
+        [4, 5, 9, 2, 1, 7, 6, 3, 8],
+        [8, 7, 6, 5, 3, 4, 2, 9, 1],
+        [3, 2, 1, 9, 4, 5, 8, 6, 7],
+        [6, 8, 5, 7, 2, 1, 9, 4, 3],
+        [7, 9, 4, 3, 6, 8, 5, 1, 2],
+      ];
+
+      const secretCells = [
+        [0, 0],
+        [0, 2],
+        [1, 5],
+        [2, 1],
+        [2, 7],
+        [3, 3],
+        [4, 5],
+        [5, 0],
+        [5, 7],
+        [6, 4],
+        [7, 2],
+      ];
+
+      const secretLetters = [
+        "I",
+        "K",
+        "H",
+        "O",
+        "U",
+        "V",
+        "A",
+        "N",
+        "J",
+        "O",
+        "U",
+      ];
+
+      const given = [
+        [0, 0, 0, 0, 0, 0, 0, 1, 1],
+        [0, 1, 1, 0, 0, 0, 0, 1, 0],
+        [0, 0, 1, 0, 1, 1, 1, 0, 0],
+        [1, 0, 0, 0, 0, 0, 0, 0, 0],
+        [1, 0, 1, 1, 1, 0, 0, 0, 1],
+        [0, 1, 1, 0, 1, 0, 0, 0, 0],
+        [1, 1, 0, 1, 0, 1, 1, 1, 0],
+        [1, 0, 0, 0, 0, 0, 1, 1, 1],
+        [0, 1, 0, 1, 1, 0, 0, 1, 1],
+      ];
+
+      function isSecret(r, c) {
+        return secretCells.some(([sr, sc]) => sr === r && sc === c);
+      }
+
+      function buildGrid() {
+        const table = document.getElementById("grid");
+        table.innerHTML = "";
+        for (let r = 0; r < 9; r++) {
+          const tr = document.createElement("tr");
+          for (let c = 0; c < 9; c++) {
+            const td = document.createElement("td");
+            if (c === 2 || c === 5) td.classList.add("b-right");
+            if (r === 2 || r === 5) td.classList.add("b-bottom");
+            if (isSecret(r, c)) td.classList.add("secret");
+            const inp = document.createElement("input");
+            inp.type = "text";
+            inp.maxLength = 1;
+            inp.autocomplete = "off";
+            inp.setAttribute("autocomplete", "off");
+            inp.setAttribute("autocorrect", "off");
+            inp.setAttribute("autocapitalize", "off");
+            inp.setAttribute("spellcheck", "false");
+            inp.dataset.r = r;
+            inp.dataset.c = c;
+            if (given[r][c]) {
+              inp.value = solution[r][c];
+              inp.readOnly = true;
+              td.classList.add("given");
+            } else {
+              inp.value = "";
+            }
+            inp.addEventListener("keydown", function (e) {
+              if (inp.readOnly) return;
+              if (e.key === "Backspace" || e.key === "Delete") {
+                e.preventDefault();
+                e.target.value = "";
+                td.classList.remove("err", "ok");
+                document.getElementById("statusMsg").textContent = "";
+                return;
+              }
+              const arrows = {
+                ArrowUp: [-1, 0],
+                ArrowDown: [1, 0],
+                ArrowLeft: [0, -1],
+                ArrowRight: [0, 1],
+              };
+              if (arrows[e.key]) {
+                e.preventDefault();
+                const [dr, dc] = arrows[e.key];
+                const nr = +e.target.dataset.r + dr,
+                  nc = +e.target.dataset.c + dc;
+                if (nr >= 0 && nr < 9 && nc >= 0 && nc < 9)
+                  document
+                    .querySelector(`input[data-r='${nr}'][data-c='${nc}']`)
+                    .focus();
+                return;
+              }
+              if (e.key >= "1" && e.key <= "9") {
+                e.preventDefault();
+                e.target.value = e.key;
+                td.classList.remove("err", "ok");
+                document.getElementById("statusMsg").textContent = "";
+                return;
+              }
+              if (!e.ctrlKey && !e.metaKey && !e.altKey && e.key.length === 1) {
+                e.preventDefault();
+              }
+            });
+            td.appendChild(inp);
+            tr.appendChild(td);
+          }
+          table.appendChild(tr);
+        }
+      }
+
+      function checkPuzzle() {
+        let allFilled = true,
+          allCorrect = true;
+        for (let r = 0; r < 9; r++) {
+          for (let c = 0; c < 9; c++) {
+            const inp = document.querySelector(
+              `input[data-r='${r}'][data-c='${c}']`,
+            );
+            const td = inp.parentElement;
+            if (!given[r][c]) {
+              if (!inp.value) {
+                allFilled = false;
+                continue;
+              }
+              td.classList.remove("err", "ok");
+              if (parseInt(inp.value) === solution[r][c])
+                td.classList.add("ok");
+              else {
+                td.classList.add("err");
+                allCorrect = false;
+              }
+            }
+          }
+        }
+        const msg = document.getElementById("statusMsg");
+        if (!allFilled) {
+          msg.textContent = "Vul eerst alle lege vakjes in…";
+        } else if (allCorrect) {
+          msg.textContent = "Geweldig! Je hebt hem opgelost! 🎉";
+          revealSecret();
+          launchConfetti();
+        } else {
+          msg.textContent = "Sommige vakjes kloppen nog niet — probeer verder!";
+        }
+      }
+
+      function revealSecret() {
+        for (let r = 0; r < 9; r++) {
+          for (let c = 0; c < 9; c++) {
+            const inp = document.querySelector(
+              `input[data-r='${r}'][data-c='${c}']`,
+            );
+            if (!given[r][c] && !inp.value) {
+              inp.value = solution[r][c];
+            }
+          }
+        }
+        const reveal = document.getElementById("secretReveal");
+        document.getElementById("secretText").textContent =
+          secretLetters.join(" ");
+        reveal.style.display = "block";
+        setTimeout(
+          () => reveal.scrollIntoView({ behavior: "smooth", block: "center" }),
+          100,
+        );
+      }
+
+      function resetPuzzle() {
+        for (let r = 0; r < 9; r++) {
+          for (let c = 0; c < 9; c++) {
+            if (!given[r][c]) {
+              const inp = document.querySelector(
+                `input[data-r='${r}'][data-c='${c}']`,
+              );
+              inp.value = "";
+              inp.parentElement.classList.remove("err", "ok");
+            }
+          }
+        }
+        document.getElementById("statusMsg").textContent = "";
+        document.getElementById("secretReveal").style.display = "none";
+      }
+
+      function launchConfetti() {
+        const colors = [
+          "#c4677a",
+          "#e8a0ae",
+          "#c9975a",
+          "#e8c99a",
+          "#f5dde2",
+          "#8c3a4e",
+        ];
+        for (let i = 0; i < 60; i++) {
+          setTimeout(() => {
+            const el = document.createElement("div");
+            el.className = "confetti-piece";
+            el.style.left = Math.random() * 100 + "vw";
+            el.style.top = "-10px";
+            el.style.background =
+              colors[Math.floor(Math.random() * colors.length)];
+            el.style.transform = `rotate(${Math.random() * 360}deg)`;
+            el.style.animationDuration = 2 + Math.random() * 2 + "s";
+            el.style.animationDelay = Math.random() * 0.5 + "s";
+            el.style.borderRadius = Math.random() > 0.5 ? "50%" : "2px";
+            document.body.appendChild(el);
+            setTimeout(() => el.remove(), 4000);
+          }, i * 40);
+        }
+      }
+
+      buildGrid();
+    </script>
+  </body>
+</html>
